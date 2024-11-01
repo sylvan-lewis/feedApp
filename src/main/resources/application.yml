@@ -1,0 +1,11 @@
+server:
+  port: 8081
+
+logging:
+  level:
+    web: INFO
+    '[com.bptn.feedApp]': DEBUG
+
+spring:
+  application:
+   name: feedApp
