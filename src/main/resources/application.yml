@@ -1,5 +1,5 @@
 server:
-  port: 8080 # Port number for the application to run on
+  port: 8081 # Port number for the application to run on
 
 
 logging:
@@ -10,7 +10,7 @@ logging:
       
 spring:
   application:
-    name: feedApp-06
+    name: feedApp
 
 # Active Profile
   profiles:
