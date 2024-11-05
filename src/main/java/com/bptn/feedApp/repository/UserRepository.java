@@ -6,9 +6,9 @@ import java.util.Optional;
 
 public interface UserRepository extends JpaRepository<User, Integer> {
 
-	// SELECT * FROM WHERE 
+	// SELECT * FROM WHERE username ?
     Optional<User> findByUsername(String username);
-    
+    // SELECT * FROM WHERE emailId ?
     Optional<User> findByEmailId(String email);	
 	
 	
