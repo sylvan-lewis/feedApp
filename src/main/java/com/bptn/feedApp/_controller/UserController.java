@@ -1,18 +1,21 @@
 package com.bptn.feedApp._controller;
-import com.bptn.feedApp.jpa.User;
-import java.util.List;
 import java.sql.Timestamp;
 import java.time.Instant;
+import java.util.List;
+import java.util.Optional;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.bind.annotation.PathVariable;
-import com.bptn.feedApp.service.UserService;
-import java.util.Optional;
 
+import com.bptn.feedApp.jpa.User;
+import com.bptn.feedApp.service.UserService;
 
 @RestController
 @RequestMapping ("/user")
@@ -75,6 +78,13 @@ public class UserController {
 		        
 		return "User Created Successfully";
 }
-
+	@PostMapping("/signup")
+	public User signup(@RequestBody User user) { 
+		logger.debug("Signing up, username: {}", user.getUsername());
+		return this.userService.signup(user);
+	}
+	
+	
+	
 	
 }
