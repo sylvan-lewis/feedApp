@@ -167,9 +167,10 @@ public class User implements Serializable {
 
 	@Override
 	public String toString() {
-		return "UserBean [userId=" + userId + ", firstName=" + firstName + ", lastName=" + lastName + ", username="
+		return "User [userId=" + userId + ", firstName=" + firstName + ", lastName=" + lastName + ", username="
 				+ username + ", password=" + password + ", phone=" + phone + ", emailId=" + emailId + ", emailVerified="
-				+ emailVerified + ", createdOn=" + createdOn + "]";
+				+ emailVerified + ", createdOn=" + createdOn + ", profile=" + profile + ", feeds=" + feeds
+				+ ", feedMetaData=" + feedMetaData + "]";
 	}
 
 }
