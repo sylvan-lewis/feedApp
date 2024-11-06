@@ -23,6 +23,25 @@ public class UserController {
 	@Autowired
 	UserService userService;
 	
+	
+	@GetMapping("/test")
+	public String testController() {
+		
+		logger.debug("The testController() method was invoked!");
+		return "The FeedApp application is up and running";
+	}
+	
+	
+	@GetMapping("/test2")
+	String testController2() {
+		
+		//System.out.println("Hello World 2");
+		logger.debug("Hello World 2");
+		return "Hello World 2";
+	}
+	
+	
+	
 	@GetMapping("/")
 	public List<User> listUsers() {
 		logger.debug("The listUsers() method was invoked!");
