@@ -10,7 +10,7 @@ import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 import org.thymeleaf.TemplateEngine;
 import org.thymeleaf.context.Context;
-import org.springframework.scheduling.annotation.Async;
+
 import com.bptn.feedApp.jpa.User;
 import com.bptn.feedApp.provider.ResourceProvider;
 import com.bptn.feedApp.security.JwtService;
