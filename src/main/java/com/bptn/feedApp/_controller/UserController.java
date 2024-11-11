@@ -16,9 +16,15 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.bptn.feedApp.jpa.User;
 import com.bptn.feedApp.service.UserService;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import static org.springframework.http.HttpStatus.OK;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.ResponseEntity;
 
+
+@CrossOrigin(exposedHeaders = "Authorization")
 @RestController
-@RequestMapping ("/user")
+@RequestMapping("/user")
 public class UserController {
 
 	final Logger logger = LoggerFactory.getLogger(this.getClass());
@@ -43,7 +49,21 @@ public class UserController {
 		return "Hello World 2";
 	}
 	
-	
+	@PostMapping("/login")
+	public ResponseEntity<User> login(@RequestBody User user) {
+	    
+	    logger.debug("Authenticating, username: {}, password: {}", user.getUsername(), user.getPassword());
+	        
+	    /* Spring Security Authentication. */
+	    user = this.userService.authenticate(user);
+
+	    /* Generate JWT and HTTP Header */
+	    HttpHeaders jwtHeader = this.userService.generateJwtHeader(user.getUsername());
+	                
+	    logger.debug("User Authenticated, username: {}", user.getUsername());
+	        
+	    return new ResponseEntity<>(user, jwtHeader, OK);
+	}
 	
 	@GetMapping("/")
 	public List<User> listUsers() {
