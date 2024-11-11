@@ -21,9 +21,12 @@ import com.bptn.feedApp.jpa.User;
 import com.bptn.feedApp.repository.UserRepository;
 import com.bptn.feedApp.provider.ResourceProvider;
 import com.bptn.feedApp.security.JwtService;
-
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 @Service
 public class UserService {
+ 
+ final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	// @Autowired
 	// UserDao userDao;
@@ -133,5 +136,15 @@ public class UserService {
 	    return headers;
 	}
 	
+	public void sendResetPasswordEmail(String emailId) {
+
+		  Optional<User> opt = this.userRepository.findByEmailId(emailId);
+
+		  if (opt.isPresent()) {
+		      this.emailService.sendResetPasswordEmail(opt.get());
+		  } else {
+		      logger.debug("Email doesn't exist, {}", emailId);
+		  }
+		}
 	
 }
