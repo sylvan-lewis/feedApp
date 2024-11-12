@@ -127,6 +127,19 @@ public class UserService {
 
 		return user;
 	}
+	
+	public void resetPassword(String password) {
+
+	    String username = SecurityContextHolder.getContext().getAuthentication().getName();
+
+	    User user = this.userRepository.findByUsername(username)
+	                .orElseThrow(() -> new UserNotFoundException(String.format("Username doesn't exist, %s",username)));
+
+	    user.setPassword(this.passwordEncoder.encode(password));
+
+	    this.userRepository.save(user);
+	}
+	
 
 	private Authentication authenticate(String username, String password) {
 		return this.authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(username, password));
