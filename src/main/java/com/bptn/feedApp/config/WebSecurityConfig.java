@@ -57,7 +57,8 @@ public class WebSecurityConfig {
 
 	private RequestMatcher[] getMatchers(MvcRequestMatcher.Builder mvc) {
 
-		return Arrays.stream(this.provider.getJwtExcludedUrls()).map(url -> mvc.pattern(url))
+		return Arrays.stream(this.provider.getJwtExcludedUrls())
+				.map(url -> mvc.pattern(url))
 				.toArray(RequestMatcher[]::new);
 	}
 
