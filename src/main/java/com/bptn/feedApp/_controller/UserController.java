@@ -87,6 +87,14 @@ public class UserController {
 
 		return this.userService.getUser();
 	}
+	
+	@PostMapping("/update")
+	public User updateUser(@RequestBody User user) {
+	        
+	    logger.debug("Updating User Data");
+	        
+	    return this.userService.updateUser(user);
+	}
 
 	@GetMapping("/")
 	public List<User> listUsers() {
