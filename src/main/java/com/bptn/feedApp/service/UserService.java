@@ -172,8 +172,20 @@ public class UserService {
 	
 	private User updateUser(User user, User currentUser) {
 	     
-	     this.updateValue(user::getFirstName, currentUser::setFirstName);
-	     this.updateValue(user::getLastName, currentUser::setLastName);
+	     //this.updateValue(user::getFirstName, currentUser::setFirstName);
+	     
+	     if(!user.getFirstName().trim().equals("")) {
+	    	 
+	    	 currentUser.setFirstName(user.getFirstName().trim());
+	     } 
+	     
+	     //this.updateValue(user::getLastName, currentUser::setLastName);	     
+	     if(!user.getLastName().trim().equals("")) {
+	    	 
+	    	 currentUser.setLastName(user.getLastName().trim());
+	     }
+	     
+	     
 	     this.updateValue(user::getPhone, currentUser::setPhone);
 	     this.updateValue(user::getEmailId, currentUser::setEmailId);
 	     this.updatePassword(user::getPassword, currentUser::setPassword);
