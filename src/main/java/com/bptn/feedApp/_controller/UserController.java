@@ -75,12 +75,19 @@ public class UserController {
 	@PostMapping("/reset")
 	public void passwordReset(@RequestBody JsonNode json) {
 
-	    logger.debug("Resetting Password, password: {}", json.get("password").asText());
+		logger.debug("Resetting Password, password: {}", json.get("password").asText());
 
-	    this.userService.resetPassword(json.get("password").asText());
+		this.userService.resetPassword(json.get("password").asText());
 	}
-	
-	
+
+	@GetMapping("/get")
+	public User getUser() {
+
+		logger.debug("Getting User Data");
+
+		return this.userService.getUser();
+	}
+
 	@GetMapping("/")
 	public List<User> listUsers() {
 		logger.debug("The listUsers() method was invoked!");
