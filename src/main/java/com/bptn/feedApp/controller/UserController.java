@@ -1,4 +1,4 @@
-package com.bptn.feedApp._controller;
+package com.bptn.feedApp.controller;
 
 import java.sql.Timestamp;
 import java.time.Instant;

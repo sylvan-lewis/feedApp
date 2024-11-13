@@ -12,6 +12,8 @@ import com.bptn.feedApp.jpa.Feed;
 import com.bptn.feedApp.jpa.User;
 import com.bptn.feedApp.repository.FeedRepository;
 import com.bptn.feedApp.repository.UserRepository;
+import com.bptn.feedApp.exception.domain.FeedNotFoundException;
+
 
 @Service
 public class FeedService {
@@ -36,6 +38,12 @@ public class FeedService {
 	    feed.setCreatedOn(Timestamp.from(Instant.now()));
 
 	    return this.feedRepository.save(feed);
+	}
+	
+	public Feed getFeedById(int feedId) {
+
+	    return this.feedRepository.findById(feedId)
+	    .orElseThrow(() -> new FeedNotFoundException(String.format("Feed doesn't exist, %d", feedId)));
 	}
 	
 	

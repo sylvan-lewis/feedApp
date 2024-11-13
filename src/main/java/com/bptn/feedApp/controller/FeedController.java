@@ -1,4 +1,4 @@
-package com.bptn.feedApp._controller;
+package com.bptn.feedApp.controller;
 
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.RequestMapping;
