@@ -36,6 +36,7 @@ import com.bptn.feedApp.exception.domain.FeedNotFoundException;
 import com.bptn.feedApp.exception.domain.FeedNotUserException;
 import com.bptn.feedApp.exception.domain.LikeExistException;
 import com.bptn.feedApp.exception.domain.UserNotFoundException;
+import com.bptn.feedApp.exception.domain.UsernameExistException;
 
 import jakarta.persistence.NoResultException;
 
@@ -102,6 +103,12 @@ public class ExceptionHandling implements ErrorController {
 	public ResponseEntity<HttpResponse> emailExistException(EmailExistException ex) {
 		return this.createHttpResponse(BAD_REQUEST, ex.getMessage());
 	}
+	
+	@ExceptionHandler(UsernameExistException.class)
+	public ResponseEntity<HttpResponse> usernameExistException(UsernameExistException ex) {
+		return this.createHttpResponse(BAD_REQUEST, ex.getMessage());
+	}
+	
 
 	@ExceptionHandler(LikeExistException.class)
 	public ResponseEntity<HttpResponse> likeExistException(LikeExistException ex) {
